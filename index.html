@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Mi Amour | Café & Lounge — LaSalle, Montréal</title>
+  <meta name="description" content="Café Mi Amour — Café et lounge intime à LaSalle. Cafés de spécialité, brunchs, cocktails, et soirées lounge. Une histoire d'amour dans chaque tasse.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --burgundy: #6B2D3E;
+      --warm-white: #FBF5F3;
+      --charcoal: #1E1418;
+      --dusty-rose: #C4878E;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--warm-white);
+      color: var(--charcoal);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    /* ============ NAV ============ */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.4rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.4s ease;
+    }
+
+    #navbar.scrolled {
+      background: rgba(30, 20, 24, 0.96);
+      backdrop-filter: blur(16px);
+      padding: 1rem 5%;
+      box-shadow: 0 2px 24px rgba(0,0,0,0.15);
+    }
+
+    .nav-brand {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: 1.35rem;
+      color: var(--warm-white);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-brand-sub {
+      font-size: 0.58rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--dusty-rose);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.4rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: rgba(251, 245, 243, 0.7);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--warm-white); }
+
+    .nav-cta {
+      background: var(--burgundy) !important;
+      color: var(--warm-white) !important;
+      padding: 0.6rem 1.4rem !important;
+      border-radius: 2px;
+      font-weight: 500 !important;
+      transition: all 0.3s !important;
+    }
+
+    .nav-cta:hover {
+      background: #4A1E2B !important;
+      transform: translateY(-1px);
+    }
+
+    .mobile-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .mobile-toggle span {
+      width: 24px;
+      height: 1.5px;
+      background: var(--warm-white);
+      transition: all 0.3s;
+    }
+
+    /* ============ HERO ============ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: linear-gradient(165deg, #1E1418 0%, #2A1E24 50%, #1E1418 100%);
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      opacity: 0;
+      animation: fadeUp 1s 0.2s forwards;
+    }
+
+    .hero-label {
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--dusty-rose);
+      margin-bottom: 2rem;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      line-height: 0.95;
+      color: var(--warm-white);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--dusty-rose);
+    }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: rgba(251, 245, 243, 0.6);
+      margin-bottom: 3.5rem;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: rgba(251, 245, 243, 0.55);
+      max-width: 520px;
+      margin: 0 auto 3rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1rem 2.2rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: var(--burgundy);
+      color: var(--warm-white);
+    }
+
+    .btn-primary:hover {
+      background: #4A1E2B;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--warm-white);
+      border: 1px solid rgba(251, 245, 243, 0.2);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--dusty-rose);
+      background: rgba(196, 135, 142, 0.1);
+    }
+
+    /* ============ SECTIONS ============ */
+    section { padding: 7rem 5%; }
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--dusty-rose);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+      line-height: 1.2;
+      color: var(--charcoal);
+      margin-bottom: 2rem;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--burgundy);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s ease;
+    }
+
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ============ ABOUT ============ */
+    .about { background: var(--warm-white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .about-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: rgba(30, 20, 24, 0.75);
+    }
+
+    .about-text p:first-of-type::first-letter {
+      font-size: 4.5rem;
+      float: left;
+      line-height: 0.8;
+      margin-right: 0.5rem;
+      margin-top: 0.15rem;
+      color: var(--burgundy);
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+    }
+
+    .about-feature {
+      background: var(--charcoal);
+      padding: 3.5rem 3rem;
+      color: var(--warm-white);
+    }
+
+    .about-feature-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+      color: rgba(251, 245, 243, 0.9);
+    }
+
+    .about-feature-author {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--dusty-rose);
+    }
+
+    .about-moments {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 2rem;
+      border: 1px solid rgba(30, 20, 24, 0.08);
+    }
+
+    .moment {
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border-right: 1px solid rgba(30, 20, 24, 0.08);
+      transition: background 0.3s;
+    }
+
+    .moment:last-child { border-right: none; }
+    .moment:hover { background: rgba(196, 135, 142, 0.04); }
+
+    .moment-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: 1.1rem;
+      color: var(--charcoal);
+      margin-bottom: 0.3rem;
+    }
+
+    .moment-time {
+      font-size: 0.68rem;
+      color: rgba(30, 20, 24, 0.5);
+      letter-spacing: 0.08em;
+    }
+
+    /* ============ MENU ============ */
+    .menu {
+      background: var(--charcoal);
+      color: var(--warm-white);
+    }
+
+    .menu .section-label { color: var(--dusty-rose); }
+    .menu .section-title { color: var(--warm-white); }
+
+    .menu-intro {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 5rem;
+      font-size: 1.05rem;
+      color: rgba(251, 245, 243, 0.6);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3rem;
+    }
+
+    .menu-category {
+      border: 1px solid rgba(251, 245, 243, 0.08);
+      padding: 2.8rem 2.5rem;
+      background: rgba(251, 245, 243, 0.02);
+      transition: border-color 0.3s;
+    }
+
+    .menu-category:hover { border-color: rgba(251, 245, 243, 0.15); }
+
+    .menu-category-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: 1.6rem;
+      color: var(--warm-white);
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-category-sub {
+      font-size: 0.82rem;
+      color: var(--dusty-rose);
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(251, 245, 243, 0.06);
+      gap: 1rem;
+    }
+
+    .menu-item:last-child { border-bottom: none; }
+
+    .menu-item-info { flex: 1; }
+
+    .menu-item-name {
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--warm-white);
+      margin-bottom: 0.15rem;
+    }
+
+    .menu-item-desc {
+      font-size: 0.72rem;
+      color: rgba(251, 245, 243, 0.4);
+      line-height: 1.4;
+    }
+
+    .menu-item-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: 1rem;
+      color: var(--dusty-rose);
+      white-space: nowrap;
+    }
+
+    .menu-note {
+      text-align: center;
+      margin-top: 4rem;
+      font-size: 0.88rem;
+      font-style: italic;
+      color: rgba(251, 245, 243, 0.35);
+    }
+
+    /* ============ AMBIANCE ============ */
+    .ambiance { background: var(--warm-white); }
+
+    .ambiance-header { text-align: center; margin-bottom: 4.5rem; }
+
+    .ambiance-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+
+    .ambiance-card {
+      padding: 3rem 2.5rem;
+      border: 1px solid rgba(30, 20, 24, 0.1);
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .ambiance-card:hover {
+      border-color: var(--burgundy);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(107, 45, 62, 0.08);
+    }
+
+    .ambiance-card svg {
+      width: 32px;
+      height: 32px;
+      stroke: var(--burgundy);
+      stroke-width: 1.5px;
+      fill: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .ambiance-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: 1.5rem;
+      color: var(--charcoal);
+      margin-bottom: 0.4rem;
+    }
+
+    .ambiance-card-time {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dusty-rose);
+      margin-bottom: 1.2rem;
+    }
+
+    .ambiance-card-desc {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: rgba(30, 20, 24, 0.7);
+    }
+
+    /* ============ INSTAGRAM CTA ============ */
+    .instagram-cta {
+      background: linear-gradient(135deg, #4A1E2B 0%, var(--burgundy) 100%);
+      padding: 6rem 5%;
+      text-align: center;
+    }
+
+    .instagram-cta .section-label { color: rgba(251, 245, 243, 0.6); }
+    .instagram-cta .section-title { color: var(--warm-white); }
+
+    .instagram-desc {
+      max-width: 560px;
+      margin: 0 auto 3rem;
+      font-size: 1.05rem;
+      color: rgba(251, 245, 243, 0.65);
+      line-height: 1.7;
+    }
+
+    .instagram-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 1rem 2.5rem;
+      background: rgba(251, 245, 243, 0.1);
+      border: 1px solid rgba(251, 245, 243, 0.25);
+      color: var(--warm-white);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .instagram-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 1.5px;
+      fill: none;
+    }
+
+    .instagram-btn:hover {
+      background: rgba(251, 245, 243, 0.18);
+      border-color: var(--dusty-rose);
+      transform: translateY(-2px);
+    }
+
+    /* ============ LOCATION ============ */
+    .location { background: var(--warm-white); }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .hours-table {
+      margin-top: 2rem;
+      border: 1px solid rgba(30, 20, 24, 0.08);
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid rgba(30, 20, 24, 0.08);
+      font-size: 0.9rem;
+    }
+
+    .hours-row:last-child { border-bottom: none; }
+
+    .hours-day { font-weight: 500; color: var(--charcoal); }
+
+    .hours-time {
+      font-family: 'Cormorant Garamond', serif;
+      color: rgba(30, 20, 24, 0.65);
+    }
+
+    .location-info { margin-top: 2rem; }
+
+    .info-block {
+      padding: 2rem;
+      border: 1px solid rgba(30, 20, 24, 0.1);
+      margin-bottom: 1.2rem;
+      transition: border-color 0.3s;
+    }
+
+    .info-block:hover { border-color: var(--burgundy); }
+
+    .info-block-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: 1.15rem;
+      color: var(--charcoal);
+      margin-bottom: 0.8rem;
+    }
+
+    .info-block p {
+      font-size: 0.92rem;
+      line-height: 1.8;
+      color: rgba(30, 20, 24, 0.7);
+    }
+
+    .info-block a {
+      color: var(--burgundy);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .info-block a:hover { color: var(--dusty-rose); }
+
+    .map-embed {
+      width: 100%;
+      height: 240px;
+      border: 1px solid rgba(30, 20, 24, 0.1);
+      filter: saturate(0.85);
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      background: var(--charcoal);
+      padding: 4.5rem 5% 2.5rem;
+      text-align: center;
+      color: var(--warm-white);
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: 2.2rem;
+      color: var(--warm-white);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--dusty-rose);
+      margin-bottom: 3rem;
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 2.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-nav a {
+      color: rgba(251, 245, 243, 0.5);
+      text-decoration: none;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .footer-nav a:hover { color: var(--warm-white); }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+
+    .footer-social a {
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(251, 245, 243, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .footer-social a svg {
+      width: 18px;
+      height: 18px;
+      stroke: rgba(251, 245, 243, 0.5);
+      stroke-width: 1.5px;
+      fill: none;
+    }
+
+    .footer-social a:hover {
+      border-color: var(--dusty-rose);
+      background: rgba(196, 135, 142, 0.08);
+    }
+
+    .footer-social a:hover svg { stroke: var(--dusty-rose); }
+
+    .footer-bottom {
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(251, 245, 243, 0.06);
+      font-size: 0.68rem;
+      color: rgba(251, 245, 243, 0.25);
+      letter-spacing: 0.04em;
+    }
+
+    /* ============ ANIMATIONS ============ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 900px) {
+      section { padding: 5rem 5%; }
+
+      .about-grid,
+      .menu-grid,
+      .ambiance-cards,
+      .location-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .about-moments {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .moment { border-right: 1px solid rgba(30, 20, 24, 0.08); }
+      .moment:last-child { border-right: none; }
+    }
+
+    @media (max-width: 650px) {
+      #navbar { padding: 1rem 5%; }
+      #navbar.scrolled { padding: 0.8rem 5%; }
+
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        position: fixed;
+        inset: 0;
+        background: rgba(30, 20, 24, 0.98);
+        backdrop-filter: blur(16px);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.5rem;
+        z-index: 999;
+      }
+
+      .nav-links.open a { font-size: 1.1rem; color: var(--warm-white); }
+      .mobile-toggle { display: flex; }
+
+      .hero-title { font-size: clamp(2.8rem, 13vw, 4.5rem); }
+      .hero-btns { flex-direction: column; align-items: stretch; }
+      .btn { justify-content: center; }
+
+      .about-moments {
+        grid-template-columns: 1fr;
+      }
+
+      .moment { border-right: none; border-bottom: 1px solid rgba(30, 20, 24, 0.08); }
+      .moment:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav id="navbar">
+    <a href="#" class="nav-brand">
+      <span class="nav-brand-name">Café Mi Amour</span>
+      <span class="nav-brand-sub">Café & Lounge</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#histoire" onclick="closeNav()">Notre Histoire</a></li>
+      <li><a href="#menu" onclick="closeNav()">Menu</a></li>
+      <li><a href="#ambiance" onclick="closeNav()">Ambiance</a></li>
+      <li><a href="#trouver" onclick="closeNav()">Nous Trouver</a></li>
+      <li><a href="https://www.restoenligne.com" target="_blank" rel="noopener" class="nav-cta" onclick="closeNav()">Réserver</a></li>
+    </ul>
+    <div class="mobile-toggle" id="mobileToggle" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-label">Café & Lounge • LaSalle, Montréal</div>
+      <h1 class="hero-title">Mi <em>Amour</em></h1>
+      <p class="hero-tagline">Une histoire d'amour dans chaque tasse</p>
+      <p class="hero-desc">
+        Cafés de spécialité le jour, cocktails élégants le soir.
+        Un espace intime sur la Rue Centrale où chaque moment devient précieux.
+      </p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn btn-primary">Découvrir le Menu</a>
+        <a href="https://www.instagram.com/miamourcafelounge/" target="_blank" rel="noopener" class="btn btn-outline">Suivez-nous</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="histoire">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text fade-in">
+          <div class="section-label">Notre Histoire</div>
+          <h2 class="section-title">Né d'un amour, <em>partagé avec passion</em></h2>
+          <p>
+            Café Mi Amour est bien plus qu'un simple café. C'est le fruit d'une histoire
+            d'amour et de résilience — un rêve porté par la conviction que les plus
+            beaux moments de la vie se partagent autour d'une bonne tasse.
+          </p>
+          <p>
+            Ouvert en août 2024 sur la Rue Centrale à LaSalle, notre espace a été
+            pensé comme un écrin de douceur. Le matin, on y savoure des cafés
+            de spécialité et des pâtisseries maison. Le soir, l'ambiance se transforme :
+            lumières tamisées, musique douce, et cocktails raffinés.
+          </p>
+          <p>
+            Chez Mi Amour, chaque détail est une déclaration — de la céramique
+            artisanale à la playlist soigneusement choisie. Bienvenue chez vous.
+          </p>
+        </div>
+        <div class="fade-in">
+          <div class="about-feature">
+            <div class="about-feature-quote">
+              L'amour commence par un café et ne finit jamais. Chaque tasse que nous servons
+              porte un morceau de notre histoire.
+            </div>
+            <div class="about-feature-author">Les Fondateurs, Café Mi Amour</div>
+          </div>
+          <div class="about-moments">
+            <div class="moment">
+              <div class="moment-title">Brunch</div>
+              <div class="moment-time">8h – 14h</div>
+            </div>
+            <div class="moment">
+              <div class="moment-title">Date</div>
+              <div class="moment-time">Toute la journée</div>
+            </div>
+            <div class="moment">
+              <div class="moment-title">Lounge</div>
+              <div class="moment-time">18h – 23h</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="fade-in" style="text-align: center; margin-bottom: 4rem;">
+        <div class="section-label">Le Menu</div>
+        <h2 class="section-title">Du matin <em>au soir</em></h2>
+        <p class="menu-intro">Cafés artisanaux, brunchs gourmands et cocktails inspirés</p>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-category fade-in">
+          <div class="menu-category-title">Cafés de Spécialité</div>
+          <div class="menu-category-sub">Torréfaction artisanale</div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Espresso</div>
+              <div class="menu-item-desc">Double shot, créma veloutée</div>
+            </div>
+            <div class="menu-item-price">3.95$</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Latte Mi Amour</div>
+              <div class="menu-item-desc">Lavande, vanille, latte art signature</div>
+            </div>
+            <div class="menu-item-price">6.95$</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Cappuccino</div>
+              <div class="menu-item-desc">Mousse onctueuse, cacao en poudre</div>
+            </div>
+            <div class="menu-item-price">5.50$</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Matcha Rose</div>
+              <div class="menu-item-desc">Matcha cérémonial, eau de rose, lait d'avoine</div>
+            </div>
+            <div class="menu-item-price">6.50$</div>
+          </div>
+        </div>
+
+        <div class="menu-category fade-in">
+          <div class="menu-category-title">Brunch & Pâtisseries</div>
+          <div class="menu-category-sub">Fait maison, chaque matin</div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Croissant Beurre</div>
+              <div class="menu-item-desc">Feuilleté, doré, croustillant</div>
+            </div>
+            <div class="menu-item-price">4.50$</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Toast Avocat & Œuf</div>
+              <div class="menu-item-desc">Pain au levain, avocat, œuf poché, dukkah</div>
+            </div>
+            <div class="menu-item-price">14.95$</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Pancakes Fruits Rouges</div>
+              <div class="menu-item-desc">Moelleux, crème fouettée, sirop d'érable</div>
+            </div>
+            <div class="menu-item-price">13.95$</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Gâteau du Jour</div>
+              <div class="menu-item-desc">Demandez notre sélection du moment</div>
+            </div>
+            <div class="menu-item-price">7.95$</div>
+          </div>
+        </div>
+
+        <div class="menu-category fade-in">
+          <div class="menu-category-title">Cocktails & Mocktails</div>
+          <div class="menu-category-sub">L'heure dorée, version Mi Amour</div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Rose Spritz</div>
+              <div class="menu-item-desc">Aperol, prosecco, eau de rose, pétales</div>
+            </div>
+            <div class="menu-item-price">14.00$</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">L'Amoureux</div>
+              <div class="menu-item-desc">Gin, hibiscus, lime, sirop de lavande</div>
+            </div>
+            <div class="menu-item-price">15.00$</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Velvet Night (Mocktail)</div>
+              <div class="menu-item-desc">Fruits de la passion, vanille, mousse</div>
+            </div>
+            <div class="menu-item-price">10.00$</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Espresso Martini</div>
+              <div class="menu-item-desc">Vodka, espresso frais, liqueur de café</div>
+            </div>
+            <div class="menu-item-price">16.00$</div>
+          </div>
+        </div>
+
+        <div class="menu-category fade-in">
+          <div class="menu-category-title">Petites Bouchées</div>
+          <div class="menu-category-sub">Pour accompagner votre moment</div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Planche Fromages & Charcuteries</div>
+              <div class="menu-item-desc">Sélection artisanale, condiments, pain</div>
+            </div>
+            <div class="menu-item-price">22.00$</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Olives Marinées</div>
+              <div class="menu-item-desc">Herbes de Provence, zeste de citron</div>
+            </div>
+            <div class="menu-item-price">8.00$</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Bruschetta Saison</div>
+              <div class="menu-item-desc">Garniture du moment sur pain grillé</div>
+            </div>
+            <div class="menu-item-price">12.00$</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-name">Hummus & Crudités</div>
+              <div class="menu-item-desc">Hummus maison, légumes de saison, pita</div>
+            </div>
+            <div class="menu-item-price">10.00$</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="menu-note fade-in">
+        Menu à titre indicatif. Suivez-nous sur Instagram pour les spéciaux et créations du moment.
+      </p>
+    </div>
+  </section>
+
+  <!-- Ambiance -->
+  <section class="ambiance" id="ambiance">
+    <div class="container">
+      <div class="ambiance-header fade-in">
+        <div class="section-label">L'Expérience</div>
+        <h2 class="section-title">Trois ambiances, <em>un seul lieu</em></h2>
+      </div>
+
+      <div class="ambiance-cards">
+        <div class="ambiance-card fade-in">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <h3 class="ambiance-card-title">Le Matin</h3>
+          <div class="ambiance-card-time">8h – 12h</div>
+          <p class="ambiance-card-desc">Lumière douce, café fraîchement préparé, croissants chauds. Le rituel parfait pour commencer votre journée avec douceur.</p>
+        </div>
+        <div class="ambiance-card fade-in">
+          <svg viewBox="0 0 24 24"><path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="2" x2="12" y2="9"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/></svg>
+          <h3 class="ambiance-card-title">L'Après-Midi</h3>
+          <div class="ambiance-card-time">12h – 17h</div>
+          <p class="ambiance-card-desc">Brunchs gourmands, lattes créatifs, et conversations intimes. L'endroit idéal pour un rendez-vous ou un moment entre amis.</p>
+        </div>
+        <div class="ambiance-card fade-in">
+          <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <h3 class="ambiance-card-title">Le Soir</h3>
+          <div class="ambiance-card-time">18h – 23h</div>
+          <p class="ambiance-card-desc">Lumières tamisées, cocktails raffinés, musique d'ambiance. Mi Amour se transforme en lounge intime pour vos soirées spéciales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram CTA -->
+  <section class="instagram-cta">
+    <div class="container fade-in">
+      <div class="section-label">Instagram</div>
+      <h2 class="section-title">Suivez notre <em>quotidien</em></h2>
+      <p class="instagram-desc">
+        Découvrez nos créations, nos événements et l'ambiance Mi Amour
+        au fil des jours. Rejoignez notre communauté.
+      </p>
+      <a href="https://www.instagram.com/miamourcafelounge/" target="_blank" rel="noopener" class="instagram-btn">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        @miamourcafelounge
+      </a>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="location" id="trouver">
+    <div class="container">
+      <div class="location-grid">
+        <div class="fade-in">
+          <div class="section-label">Heures d'Ouverture</div>
+          <h2 class="section-title">Quand nous <em>visiter</em></h2>
+          <div class="hours-table">
+            <div class="hours-row"><span class="hours-day">Lundi</span><span class="hours-time">8h00 – 22h00</span></div>
+            <div class="hours-row"><span class="hours-day">Mardi</span><span class="hours-time">8h00 – 22h00</span></div>
+            <div class="hours-row"><span class="hours-day">Mercredi</span><span class="hours-time">8h00 – 22h00</span></div>
+            <div class="hours-row"><span class="hours-day">Jeudi</span><span class="hours-time">8h00 – 23h00</span></div>
+            <div class="hours-row"><span class="hours-day">Vendredi</span><span class="hours-time">8h00 – 23h00</span></div>
+            <div class="hours-row"><span class="hours-day">Samedi</span><span class="hours-time">9h00 – 23h00</span></div>
+            <div class="hours-row"><span class="hours-day">Dimanche</span><span class="hours-time">9h00 – 21h00</span></div>
+          </div>
+        </div>
+
+        <div class="fade-in">
+          <div class="section-label">Emplacement</div>
+          <h2 class="section-title">Nous <em>trouver</em></h2>
+          <div class="location-info">
+            <div class="info-block">
+              <h4 class="info-block-title">Adresse</h4>
+              <p>
+                7654 Rue Centrale<br>
+                LaSalle, QC H8P 1L3<br>
+                Montréal, Québec, Canada
+              </p>
+            </div>
+            <div class="info-block">
+              <h4 class="info-block-title">Contact & Réservation</h4>
+              <p>
+                Instagram : <a href="https://www.instagram.com/miamourcafelounge/" target="_blank" rel="noopener">@miamourcafelounge</a><br>
+                Réservation : <a href="https://www.restoenligne.com" target="_blank" rel="noopener">RestoEnLigne</a><br>
+                Évaluer sur : <a href="https://www.yelp.ca" target="_blank" rel="noopener">Yelp</a>
+              </p>
+            </div>
+            <iframe
+              class="map-embed"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2798.8!2d-73.633!3d45.43!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z7654+Rue+Centrale+LaSalle+QC!5e0!3m2!1sfr!2sca!4v1700000000"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Carte - Café Mi Amour">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-brand">Café Mi Amour</div>
+    <div class="footer-tagline">Une histoire d'amour dans chaque tasse</div>
+
+    <nav class="footer-nav">
+      <a href="#histoire">Notre Histoire</a>
+      <a href="#menu">Menu</a>
+      <a href="#ambiance">Ambiance</a>
+      <a href="#trouver">Nous Trouver</a>
+    </nav>
+
+    <div class="footer-social">
+      <a href="https://www.instagram.com/miamourcafelounge/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="https://www.yelp.ca" target="_blank" rel="noopener" aria-label="Yelp">
+        <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+      </a>
+      <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2026 Café Mi Amour. Tous droits réservés. | Ouvert août 2024 | 7654 Rue Centrale, LaSalle, QC
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    function toggleNav() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+    function closeNav() {
+      document.getElementById('navLinks').classList.remove('open');
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          closeNav();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
